@@ -1,4 +1,4 @@
-
+﻿
 # Vision-Based Smart Parking
 
 ### Parking-Space Classification Using Classical Machine Learning and a Lightweight CNN
@@ -179,10 +179,10 @@ Date-level cluster bootstrap analysis was performed using 5,000 repetitions.
 
 | Model | Accuracy | 95% Bootstrap CI |
 |---|---:|---:|
-| Lightweight CNN | 95.99% | 92.39%–98.71% |
-| Random Forest | 92.06% | 88.58%–94.73% |
-| Logistic Regression | 91.26% | 87.98%–93.83% |
-| Linear SVM | 90.13% | 86.78%–92.69% |
+| Lightweight CNN | 95.99% | 92.39%â€“98.71% |
+| Random Forest | 92.06% | 88.58%â€“94.73% |
+| Logistic Regression | 91.26% | 87.98%â€“93.83% |
+| Linear SVM | 90.13% | 86.78%â€“92.69% |
 
 ### Paired CNN vs Random Forest
 
@@ -203,7 +203,7 @@ Important findings:
 
 - 145 empty spaces were classified as occupied.
 - 15 occupied spaces were classified as empty.
-- Three dates — 2012-10-30, 2012-11-06 and 2012-11-07 — accounted for 106 of the 160 errors.
+- Three dates â€” 2012-10-30, 2012-11-06 and 2012-11-07 â€” accounted for 106 of the 160 errors.
 - CNN errors partially differ from those of the classical models.
 - The CNN correctly classifies some samples that all three classical models misclassify.
 
@@ -221,9 +221,9 @@ Deployment checkpoint:
 
 ```text
 outputs/
-└── cnn_final/
-    ├── final_model.pth
-    └── training_config.json
+â””â”€â”€ cnn_final/
+    â”œâ”€â”€ final_model.pth
+    â””â”€â”€ training_config.json
 ```
 
 The final checkpoint is intended for inference.
@@ -320,53 +320,53 @@ python -m streamlit run app.py
 
 ```text
 Vision-Based-Smart-Parking/
-│
-├── README.md
-├── .gitignore
-│
-├── app.py
-├── common.py
-├── preprocess.py
-│
-├── train_svm.py
-├── train_cnn.py
-├── train_final_cnn.py
-├── evaluate.py
-│
-├── fair_model_comparison.py
-├── preprocessing_experiment.py
-├── bootstrap_confidence_intervals.py
-├── tune_random_forest.py
-├── benchmark_latency.py
-│
-├── compare_image_conditions.py
-├── image_error_stats.py
-├── inspect_date_errors.py
-├── inspect_errors.py
-├── inspect_problem_dates.py
-│
-├── requirements.txt
-├── requirements-experiments.txt
-│
-├── hog_svm_parking.pkl
-│
-└── outputs/
-    ├── cnn_final/
-    │   ├── final_model.pth
-    │   └── training_config.json
-    │
-    ├── fair_model_comparison/
-    │   ├── summary_metrics.csv
-    │   ├── pooled_metrics.csv
-    │   ├── per_class_metrics.csv
-    │   ├── confusion_matrices.csv
-    │   └── experiment_config.json
-    │
-    └── bootstrap_analysis/
-        ├── bootstrap_summary.csv
-        ├── paired_comparisons.csv
-        └── experiment_config.json
-```
+â”‚
+â”œâ”€â”€ README.md
+â”œâ”€â”€ .gitignore
+â”‚
+â”œâ”€â”€ app.py
+â”œâ”€â”€ common.py
+â”œâ”€â”€ preprocess.py
+
+|-- train_svm.py
+|-- train_cnn.py
+|-- train_final_cnn.py
+|-- evaluate.py
+
+|-- fair_model_comparison.py
+|-- preprocessing_experiment.py
+|-- bootstrap_confidence_intervals.py
+|-- tune_random_forest.py
+|-- benchmark_latency.py
+
+|-- compare_image_conditions.py
+|-- image_error_stats.py
+|-- inspect_date_errors.py
+|-- inspect_errors.py
+|-- inspect_problem_dates.py
+
+|-- requirements.txt
+|-- requirements-experiments.txt
+
+|-- hog_svm_parking.pkl
+
+|-- outputs/
+    |-- cnn_final/
+        |-- final_model.pth
+        |-- training_config.json
+
+    |-- fair_model_comparison/
+        |-- summary_metrics.csv
+        |-- pooled_metrics.csv
+        |-- per_class_metrics.csv
+        |-- confusion_matrices.csv
+        |-- experiment_config.json
+
+    |-- bootstrap_analysis/
+        |-- bootstrap_summary.csv
+        |-- paired_comparisons.csv
+        |-- experiment_config.json
+|-- ```
 
 The raw dataset, processed image crops, virtual environments, feature caches, and most intermediate experiment outputs are excluded from Git.
 
@@ -382,6 +382,87 @@ The raw dataset, processed image crops, virtual environments, feature caches, an
 6. The final deployment model has not been independently evaluated on an external test dataset.
 7. Softmax scores are not independently calibrated confidence estimates.
 8. The results come from one dataset and should not be interpreted as proof of performance in every real-world parking environment.
+
+---
+
+## System Architecture
+
+The project follows a crop-level image classification pipeline.
+
+```mermaid
+flowchart TD
+    A["PKLot-derived dataset and COCO annotations"] --> B["Parking-space crop extraction"]
+    B --> C["Grayscale conversion and resize to 64 x 128"]
+    C --> D{"Feature extraction"}
+    D --> E["Raw image pixels"]
+    D --> F["HOG features"]
+    E --> G["Lightweight CNN"]
+    F --> H["Linear SVM"]
+    F --> I["Random Forest"]
+    F --> J["Logistic Regression"]
+    G --> K["Date-grouped model evaluation"]
+    H --> K
+    I --> K
+    J --> K
+    K --> L["Metrics, error analysis and robustness experiments"]
+    G --> M["Streamlit inference application"]
+```
+
+The deployed Streamlit application uses the final lightweight CNN checkpoint. The HOG-based models are retained as experimental baselines.
+
+## Robustness Evaluation
+
+A controlled image-perturbation experiment was conducted using the final CNN checkpoint on 3,991 available processed samples.
+
+The experiment evaluated brightness, contrast, Gaussian blur and Gaussian noise transformations.
+
+| Condition | Accuracy | Macro-F1 |
+|---|---:|---:|
+| Original | 95.64% | 95.64% |
+| Brightness 0.7x | 94.26% | 94.26% |
+| Brightness 1.3x | 94.81% | 94.62% |
+| Contrast 0.7x | 72.29% | 70.52% |
+| Contrast 1.3x | 94.64% | 94.62% |
+| Gaussian blur (3x3) | 95.26% | 95.26% |
+| Gaussian noise (sigma=10) | 88.50% | 88.47% |
+
+### Observations
+
+- The model was relatively stable under the tested brightness changes.
+- Reduced contrast caused a substantial performance decline.
+- Mild Gaussian blur had limited impact.
+- Gaussian noise reduced classification performance.
+
+These findings indicate sensitivity to certain image-quality changes, particularly reduced contrast and noise.
+
+**Experimental limitation:** This is a controlled sensitivity analysis of the final checkpoint, not an independent test-set evaluation or a replacement for the date-grouped cross-validation benchmark. Synthetic perturbations do not necessarily represent real-world CCTV conditions.
+
+Results are saved in `outputs/robustness_experiment/`.
+
+---
+## Grad-CAM Interpretability Analysis
+
+Grad-CAM was used to inspect spatial activation patterns in the final CNN checkpoint and explore selected difficult predictions.
+
+**Analysis performed:**
+- Generated Grad-CAM visualizations for 19 selected hard cases across four acquisition dates.
+- Compared spatial activation patterns between matched correct and incorrect predictions.
+- Examined top-activation concentration, central activation, and activation-map entropy.
+- Saved visualizations and statistical analysis outputs for inspection.
+
+**Statistical interpretation:**
+
+The comparison is exploratory and uses a small selected sample. A nominal difference in central activation was observed (p = 0.0199), but it did not meet the Bonferroni-adjusted significance threshold (0.0167). The other examined metrics also did not establish statistically significant differences after correction.
+
+These results do not establish causal explanations for model errors or demonstrate generalizable attention patterns. The analysis uses the final checkpoint rather than fold-specific out-of-fold models.
+
+**Reproducibility scripts:**
+- `gradcam.py`
+- `analyze_gradcam.py`
+- `compare_gradcam_groups.py`
+- `gradcam_statistical_analysis.py`
+
+Outputs are saved under `outputs/gradcam_hard_cases/`.
 
 ---
 
@@ -427,4 +508,4 @@ GitHub: [badshahaditya57-sketch](https://github.com/badshahaditya57-sketch)
 
 ---
 
-*Vision-Based Smart Parking — Computer Vision and Machine Learning Research Project.*
+*Vision-Based Smart Parking - Computer Vision and Machine Learning Research Project.*

@@ -72,3 +72,8 @@ outputs/bootstrap_analysis/*
 *.tmp
 *.bak
 *.swp
+
+# Keep robustness experiment summary; exclude detailed predictions
+!outputs/robustness_experiment/
+outputs/robustness_experiment/*
+!outputs/robustness_experiment/robustness_summary.csv

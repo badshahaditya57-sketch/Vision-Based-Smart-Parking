@@ -35,7 +35,7 @@ DEVICE = torch.device("cpu")
 
 st.set_page_config(
     page_title="Vision-Based Smart Parking",
-    page_icon="🚗",
+    page_icon="P",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -228,7 +228,7 @@ def predict_image(model, tensor):
 # SIDEBAR
 # ============================================================
 
-st.sidebar.title("🚗 Vision Engine")
+st.sidebar.title("Ã°Å¸Å¡â€” Vision Engine")
 
 try:
 
@@ -384,10 +384,10 @@ if pooled is not None:
 
 tab1, tab2, tab3, tab4 = st.tabs(
     [
-        "🔍 Live Inference",
-        "📊 Model Comparison",
-        "🧪 Evaluation & Confidence",
-        "ℹ️ Model Information"
+        "Live Inference",
+        "Model Comparison",
+        "Evaluation & Confidence",
+        "Model Information"
     ]
 )
 
@@ -407,7 +407,7 @@ with tab1:
     uploaded_file = st.file_uploader(
         "Upload parking-space image",
         type=["jpg", "jpeg", "png"],
-        help="The image will be converted to grayscale and resized to 64 × 128."
+        help="The image will be converted to grayscale and resized to 64 Ãƒâ€” 128."
     )
 
     if uploaded_file is not None:
@@ -448,15 +448,15 @@ with tab1:
                 st.image(
                     original,
                     caption="Uploaded grayscale image",
-                    use_container_width=True
+                    width="stretch"
                 )
 
                 st.subheader("Processed Image")
 
                 st.image(
                     processed,
-                    caption="64 × 128 model input",
-                    use_container_width=True
+                    caption="64 Ãƒâ€” 128 model input",
+                    width="stretch"
                 )
 
             with result_col:
@@ -465,11 +465,11 @@ with tab1:
 
                 if predicted_class == "occupied":
 
-                    st.error("🚨 PARKING SPACE OCCUPIED")
+                    st.error("Ã°Å¸Å¡Â¨ PARKING SPACE OCCUPIED")
 
                 else:
 
-                    st.success("✅ PARKING SPACE EMPTY")
+                    st.success("Ã¢Å“â€¦ PARKING SPACE EMPTY")
 
                 st.metric(
                     "Predicted Class",
@@ -519,7 +519,7 @@ with tab1:
 
             st.plotly_chart(
                 fig,
-                use_container_width=True
+                width="stretch"
             )
 
         except Exception as error:
@@ -585,7 +585,7 @@ with tab2:
 
         st.plotly_chart(
             fig,
-            use_container_width=True
+            width="stretch"
         )
 
         st.subheader("Mean Macro F1")
@@ -613,7 +613,7 @@ with tab2:
 
         st.plotly_chart(
             fig_f1,
-            use_container_width=True
+            width="stretch"
         )
 
         st.subheader("Pooled Evaluation Metrics")
@@ -634,7 +634,7 @@ with tab2:
 
         st.dataframe(
             display_df,
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 
@@ -704,7 +704,7 @@ with tab3:
         )
 
         fig_cm.update_layout(
-            title=f"{selected_model} — Confusion Matrix",
+            title=f"{selected_model} Ã¢â‚¬â€ Confusion Matrix",
             plot_bgcolor="rgba(0,0,0,0)",
             paper_bgcolor="rgba(0,0,0,0)",
             font_color="#e2e8f0"
@@ -712,7 +712,7 @@ with tab3:
 
         st.plotly_chart(
             fig_cm,
-            use_container_width=True
+            width="stretch"
         )
 
     else:
@@ -742,7 +742,7 @@ with tab3:
 
         st.dataframe(
             class_df.round(2),
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 
@@ -773,7 +773,7 @@ with tab3:
 
         st.dataframe(
             bootstrap_display.round(2),
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 
@@ -801,7 +801,7 @@ with tab3:
 
         st.dataframe(
             paired_display.round(3),
-            use_container_width=True,
+            width="stretch",
             hide_index=True
         )
 
@@ -828,12 +828,12 @@ with tab4:
     st.write(
         """
         - Input: one-channel grayscale image.
-        - Input dimensions: 128 × 64 (height × width).
+        - Input dimensions: 128 Ãƒâ€” 64 (height Ãƒâ€” width).
         - Four convolutional blocks.
-        - Channel progression: 1 → 16 → 32 → 64 → 128.
+        - Channel progression: 1 Ã¢â€ â€™ 16 Ã¢â€ â€™ 32 Ã¢â€ â€™ 64 Ã¢â€ â€™ 128.
         - Batch normalization and ReLU activations.
         - Adaptive average pooling.
-        - Fully connected classifier: 128 → 64 → 2.
+        - Fully connected classifier: 128 Ã¢â€ â€™ 64 Ã¢â€ â€™ 2.
         """
     )
 
@@ -860,7 +860,7 @@ with tab4:
 
     st.dataframe(
         config_df,
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
