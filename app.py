@@ -39,8 +39,56 @@ st.markdown(
         color: #e5edf7;
     }
     [data-testid="stHeader"] { background: rgba(8,14,27,.78); }
-    [data-testid="stSidebar"] { background: #0b1526; border-right: 1px solid var(--border); }
-    [data-testid="stSidebar"] > div { padding-top: 1.2rem; }
+    /* Right-side navigation rail */
+    div[data-testid="stAppViewContainer"] {
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+    }
+    div[data-testid="stMain"] {
+        order: 1;
+        min-width: 0;
+    }
+    section[data-testid="stSidebar"] {
+        order: 2;
+        left: auto !important;
+        right: 0 !important;
+        background: linear-gradient(180deg,#0d1b30 0%,#091321 100%);
+        border-left: 1px solid rgba(56,189,248,.22);
+        border-right: 0;
+        box-shadow: -12px 0 34px rgba(0,0,0,.18);
+        min-width: 280px;
+    }
+    section[data-testid="stSidebar"] > div { padding-top: 1.2rem; }
+    section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h2 {
+        color: #eaf6ff !important;
+    }
+    section[data-testid="stSidebar"] [role="radiogroup"] { gap: .42rem; }
+    section[data-testid="stSidebar"] [role="radiogroup"] label {
+        background: rgba(20,38,61,.58);
+        border: 1px solid rgba(148,163,184,.12);
+        border-radius: 11px;
+        padding: 10px 12px;
+        margin: 0;
+        transition: background .18s ease,border-color .18s ease,transform .18s ease;
+    }
+    section[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+        background: rgba(14,116,144,.22);
+        border-color: rgba(56,189,248,.38);
+        transform: translateX(-2px);
+    }
+    section[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+        background: linear-gradient(100deg,rgba(8,145,178,.28),rgba(14,116,144,.12));
+        border-color: rgba(56,189,248,.62);
+        box-shadow: inset 3px 0 0 #38bdf8;
+    }
+    section[data-testid="stSidebar"] [role="radiogroup"] label p {
+        color: #dceafa !important;
+        font-weight: 600;
+    }
+    @media (max-width: 900px) {
+        section[data-testid="stSidebar"] { min-width: 0; }
+    }
     .block-container { max-width: 1500px; padding-top: 2rem; padding-bottom: 3.5rem; }
     h1,h2,h3 { font-family: 'Space Grotesk',sans-serif !important; letter-spacing: -.025em; color: #edf6ff !important; }
     h1 { font-size: clamp(2rem,4vw,2.8rem) !important; }
