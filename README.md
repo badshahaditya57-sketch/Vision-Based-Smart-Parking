@@ -509,3 +509,15 @@ GitHub: [badshahaditya57-sketch](https://github.com/badshahaditya57-sketch)
 ---
 
 *Vision-Based Smart Parking - Computer Vision and Machine Learning Research Project.*
+
+
+## Engineering quality and research roadmap
+
+This repository now includes a data-free unit test suite for shared image preprocessing, HOG feature extraction, filename metadata parsing, and group-aware split resolution. GitHub Actions runs these tests and Python compilation checks on Python 3.10, 3.11, and 3.12 for pushes and pull requests.
+
+- [Research roadmap](docs/RESEARCH_ROADMAP.md): staged plan for independent external validation, full-frame occupancy inference, operational benchmarking, calibration, and interpretability.
+- [Contributing guide](CONTRIBUTING.md): reproducibility, data-handling, experiment-reporting, and pull-request standards.
+- [Automated tests](tests/test_common.py): lightweight tests that do not require the PKLot dataset or trained checkpoint.
+- [Continuous integration](.github/workflows/tests.yml): automated checks on every pull request.
+
+The roadmap describes future work and acceptance criteria; it does not imply that full-scene detection, external validation, or live-camera integration has already been implemented.

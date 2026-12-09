@@ -50,7 +50,7 @@ def extract_from_image(image):
 def frame_id_from_name(filename):
     """Stable frame key; strips common Roboflow augmentation suffixes."""
     name = Path(str(filename)).name
-    name = re.sub(r"_jpg\.rf\.[^.]+$", "", name, flags=re.IGNORECASE)
+    name = re.sub(r"_jpg\.rf\.[^.]+(?:\.[^.]+)?$", "", name, flags=re.IGNORECASE)
     return Path(name).stem
 
 def parse_image_name(filename):
